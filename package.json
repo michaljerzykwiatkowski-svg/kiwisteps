@@ -1,78 +1,25 @@
 {
-  "name": "capacitor-kiwi",
-  "version": "0.0.1",
-  "description": "CapacitorKiwi Capacitor Plugin",
-  "main": "dist/plugin.cjs.js",
-  "module": "dist/esm/index.js",
-  "types": "dist/esm/index.d.ts",
-  "unpkg": "dist/plugin.js",
-  "files": [
-    "android/src/main/",
-    "android/build.gradle",
-    "android/proguard-rules.pro",
-    "dist/",
-    "ios/Sources",
-    "ios/Tests",
-    "Package.swift",
-    "CapacitorKiwi.podspec"
-  ],
-  "author": "me",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com.git"
-  },
-  "bugs": {
-    "url": "https://github.com/issues"
-  },
-  "keywords": [
-    "capacitor",
-    "plugin",
-    "native"
-  ],
+  "name": "kiwisteps-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KiwiSteps iOS and Android app (Capacitor shell around https://kiwisteps.lovable.app)",
   "scripts": {
-    "verify": "npm run verify:ios && npm run verify:android && npm run verify:web",
-    "verify:ios": "xcodebuild -scheme CapacitorKiwi -destination generic/platform=iOS",
-    "verify:android": "cd android && ./gradlew clean build test && cd ..",
-    "verify:web": "npm run build",
-    "lint": "npm run eslint && npm run prettier -- --check && npm run swiftlint -- lint",
-    "fmt": "npm run eslint -- --fix && npm run prettier -- --write && npm run swiftlint -- --fix --format",
-    "eslint": "eslint .",
-    "prettier": "prettier \"**/*.{css,html,ts,js,java}\" --plugin=prettier-plugin-java",
-    "swiftlint": "node-swiftlint",
-    "docgen": "docgen --api CapacitorKiwiPlugin --output-readme README.md --output-json dist/docs.json",
-    "build": "npm run clean && npm run docgen && tsc && rollup -c rollup.config.mjs",
-    "clean": "rimraf ./dist",
-    "watch": "tsc --watch",
-    "prepublishOnly": "npm run build"
+    "sync": "cap sync",
+    "assets": "node scripts/make-icon-sources.cjs && capacitor-assets generate --ios --android",
+    "android": "cap open android",
+    "ios": "cap open ios",
+    "bundle:android": "cd android && gradlew.bat bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/splash-screen": "^9.0.0"
   },
   "devDependencies": {
-    "@capacitor/android": "^9.0.0",
-    "@capacitor/core": "^9.0.0",
-    "@capacitor/docgen": "^0.3.1",
-    "@capacitor/ios": "^9.0.0",
-    "@ionic/eslint-config": "^0.5.0",
-    "@ionic/prettier-config": "^4.0.0",
-    "@ionic/swiftlint-config": "^2.0.0",
-    "eslint": "^10.0.0",
-    "prettier": "^3.6.2",
-    "prettier-plugin-java": "^2.7.7",
-    "rimraf": "^6.1.0",
-    "rollup": "^4.53.2",
-    "swiftlint": "^2.0.0",
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
     "typescript": "^5.9.3"
-  },
-  "peerDependencies": {
-    "@capacitor/core": ">=9.0.0"
-  },
-  "prettier": "@ionic/prettier-config",
-  "swiftlint": "@ionic/swiftlint-config",
-  "capacitor": {
-    "ios": {
-      "src": "ios"
-    },
-    "android": {
-      "src": "android"
-    }
   }
 }

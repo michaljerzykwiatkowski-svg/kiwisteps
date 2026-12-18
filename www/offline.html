@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>KiwiSteps – offline</title>
+    <style>
+      :root { color-scheme: light dark; }
+      html, body { height: 100%; margin: 0; }
+      body {
+        display: flex; align-items: center; justify-content: center;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #f5f3ed; color: #173c32; text-align: center;
+        padding: env(safe-area-inset-top) 24px env(safe-area-inset-bottom);
+        box-sizing: border-box;
+      }
+      @media (prefers-color-scheme: dark) { body { background: #0f1f1a; color: #e8efe9; } }
+      .badge { width: 88px; height: 88px; margin: 0 auto 24px;
+        display: block; }
+      h1 { font-size: 22px; margin: 0 0 8px; }
+      p { margin: 0 0 28px; opacity: .8; line-height: 1.45; max-width: 320px; }
+      button { font: inherit; font-weight: 600; border: 0; border-radius: 999px; padding: 14px 32px;
+        background: #094b3e; color: #fff; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="badge" src="logo.png" alt="" />
+      <h1>You're offline</h1>
+      <p>KiwiSteps needs an internet connection to load your visas and trips. Check your connection and try again.</p>
+      <button type="button" id="retry">Try again</button>
+    </main>
+    <script>
+      var LIVE_URL = 'https://kiwisteps.lovable.app/';
+      function retry() { window.location.replace(LIVE_URL); }
+      document.getElementById('retry').addEventListener('click', retry);
+      window.addEventListener('online', retry);
+    </script>
+  </body>
+</html>
